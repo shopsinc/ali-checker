@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AliExpress Price Comparison Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛒 AliExpress Price Comparison Tool</h1>
+            <p class="subtitle">Compare AliExpress products with Amazon & Walmart prices</p>
+        </header>
+
+        <div class="search-section">
+            <form id="compareForm">
+                <div class="input-group">
+                    <input
+                        type="url"
+                        id="aliexpressUrl"
+                        placeholder="Paste AliExpress product URL here..."
+                        required
+                    >
+                    <button type="submit" id="compareBtn">
+                        <span class="btn-text">Compare Prices</span>
+                        <span class="loader" style="display: none;"></span>
+                    </button>
+                </div>
+                <p class="hint">💡 Tip: Make sure you have Amazon Prime and Walmart+ for free shipping comparison</p>
+            </form>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;"></div>
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Searching for products across platforms...</p>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <!-- AliExpress Product -->
+            <div class="product-card aliexpress-card">
+                <div class="card-header">
+                    <h2>🌐 AliExpress Original</h2>
+                </div>
+                <div class="card-body" id="aliexpressProduct"></div>
+            </div>
+
+            <!-- Amazon Results -->
+            <div class="product-card amazon-card">
+                <div class="card-header">
+                    <h2>📦 Amazon (Prime)</h2>
+                </div>
+                <div class="card-body" id="amazonProducts"></div>
+            </div>
+
+            <!-- Walmart Results -->
+            <div class="product-card walmart-card">
+                <div class="card-header">
+                    <h2>🏪 Walmart (Walmart+)</h2>
+                </div>
+                <div class="card-body" id="walmartProducts"></div>
+            </div>
+
+            <!-- Comparison Summary -->
+            <div class="summary-card">
+                <h2>💰 Price Comparison Summary</h2>
+                <div id="summary"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Note: Prices and availability are subject to change. Shipping assumes Prime/Walmart+ membership.</p>
+            <p>This tool prioritizes items with 3-day or faster free delivery.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
